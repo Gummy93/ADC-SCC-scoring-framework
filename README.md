@@ -16,7 +16,7 @@ The H&E analysis uses Prov-GigaPath embeddings at two scales. Tile classificatio
 
 | Notebook | What to look for |
 | --- | --- |
-| [TCGA lung analysis](RNA/TCGA_lung_clustering_redo.ipynb) | Expression preprocessing, classifier comparison, repeated cross-validation, PCA and survival analysis |
+| [TCGA lung analysis](RNA/TCGA_lung_clustering_redo.ipynb) | Expression preprocessing, classifier comparison, repeated cross-validation, and PCA |
 | [TCGA-trained RNA model](RNA/TCGA_as_train.ipynb) | Random forest prediction, external datasets, and pathway enrichment |
 | [Genomic characterization](Genomics/TCGA_omics_data_analysis.ipynb) | Mutations, copy-number variation and chromosome 3 alterations in relation to expression and RNA scores |
 
@@ -51,7 +51,7 @@ The revised analyses used three Python environments. The linked files list the m
 
 | Environment | Python | Analysis steps |
 | --- | --- | --- |
-| [`py310`](environments/requirements_py310.txt) | 3.10.18 | RNA-seq preprocessing, classification and external validation, survival and enrichment analyses, mutation and copy-number analyses, and patient-level sensitivity analysis |
+| [`py310`](environments/requirements_py310.txt) | 3.10.18 | RNA-seq preprocessing, classification and external validation, enrichment analysis, mutation and copy-number analyses, and patient-level sensitivity analysis |
 | `gigapath` | 3.9.25 | Whole-slide image tiling, tile embedding extraction and slide embedding inference after tile filtering |
 | [`jupyter_env`](environments/requirements_jupyter_env.txt) | 3.11.18 | Tile matrix assembly, tumor/normal filtering, tile and slide classification with patient-grouped 10-fold cross-validation, probability aggregation, tile maps and RNA–H&E comparisons |
 
