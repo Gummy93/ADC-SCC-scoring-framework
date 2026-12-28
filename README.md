@@ -30,6 +30,21 @@ The H&E analysis uses Prov-GigaPath embeddings at two scales. Tile classificatio
 | Generate slide embeddings | Run the scripts for [TCGA](Histology/Slides/redo_tile2slide_embed_rmN.py) and [ASC](Histology/Slides/redo_asc_tile2slide_embed_rmN.py). |
 | Compare modalities | [Analyze slide embeddings](Histology/Slides/NSCLC_HnE_rmN.ipynb) and compare image predictions with RNA-based groups. |
 
+## Prediction results
+
+[Download the prediction workbook (Excel)](results/pred_result_all.xlsx)
+
+The workbook brings together RNA and H&E predictions for TCGA and reports H&E predictions for the independent ASC cohort. Counts refer to data rows. The four TCGA subgroup sheets partition the first sheet by original histology and RNA prediction.
+
+| Worksheet | Rows | Contents |
+| --- | ---: | --- |
+| `Predict result TCGA` | 1,352 | Sample and slide identifiers, original histology, RNA and slide predictions, tile counts, percentages and scores |
+| `LUAD` | 711 | LUAD predicted as LUAD by the RNA model |
+| `LUSC` | 582 | LUSC predicted as LUSC by the RNA model |
+| `LUAD_pLUSC` | 17 | LUAD predicted as LUSC by the RNA model |
+| `LUSC_pLUAD` | 42 | LUSC predicted as LUAD by the RNA model |
+| `Predict result ASC` | 30 | ASC slide predictions, tumor and normal tile summaries, LUAD and LUSC tile percentages, and mean AC–SCC scores |
+
 ## Running an analysis
 
 1. Choose an entry point above and inspect its imports. Set up Python, Jupyter and the packages used in that analysis. Slide inference also requires PyTorch and access to [Prov-GigaPath](https://github.com/prov-gigapath/prov-gigapath) through your own Hugging Face account.
