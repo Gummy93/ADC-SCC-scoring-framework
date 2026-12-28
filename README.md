@@ -24,10 +24,11 @@ The H&E analysis uses Prov-GigaPath embeddings at two scales. Tile classificatio
 
 | Stage | Entry points |
 | --- | --- |
+| Extract H&E embeddings | Use the [TCGA-LUAD](Histology/Embeddings/tcga_luad_HnE2embed.ipynb), [TCGA-LUSC](Histology/Embeddings/tcga_lusc_HnE2embed.ipynb) or [TVGH-ASC](Histology/Embeddings/tvgh_asc_HnE2embed.ipynb) notebook to tile whole-slide images and extract tile and slide embeddings with Prov-GigaPath. |
 | Prepare tiles | [Build tile matrices](Histology/Tiles/make_tile_matrix.ipynb) for LUAD, LUSC and ASC. |
 | Identify tumor tissue | [Train the tumor/normal classifier](Histology/Tiles/tcga_TN_tile_model.ipynb) and map predictions onto tissue sections. |
 | Predict histology | [Classify ADC and SCC tiles](Histology/Tiles/tcga_adscc_tile_model_rmN.ipynb) and examine spatial predictions in ASC. |
-| Generate slide embeddings | Run the scripts for [TCGA](Histology/Slides/redo_tile2slide_embed_rmN.py) and [ASC](Histology/Slides/redo_asc_tile2slide_embed_rmN.py). |
+| Recompute slide embeddings | After tumor/normal filtering, run the [TCGA](Histology/Slides/redo_tile2slide_embed_rmN.py) or [ASC](Histology/Slides/redo_asc_tile2slide_embed_rmN.py) script using the retained tiles. |
 | Compare modalities | [Analyze slide embeddings](Histology/Slides/NSCLC_HnE_rmN.ipynb) and compare image predictions with RNA-based groups. |
 
 ## Prediction results
