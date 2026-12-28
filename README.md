@@ -16,19 +16,19 @@ The H&E analysis uses Prov-GigaPath embeddings at two scales. Tile classificatio
 
 | Notebook | What to look for |
 | --- | --- |
-| [TCGA lung analysis](TCGA_lung_clustering_redo.ipynb) | Expression preprocessing, classifier comparison, repeated cross-validation, PCA and survival analysis |
-| [TCGA-trained RNA model](TCGA_as_train.ipynb) | Random forest prediction, external datasets, DepMap CRISPR gene dependency correlations and pathway enrichment |
-| [Genomic characterization](TCGA_omics_data_analysis.ipynb) | Mutations, copy-number variation and chromosome 3 alterations in relation to expression and RNA scores |
+| [TCGA lung analysis](RNA/TCGA_lung_clustering_redo.ipynb) | Expression preprocessing, classifier comparison, repeated cross-validation, PCA and survival analysis |
+| [TCGA-trained RNA model](RNA/TCGA_as_train.ipynb) | Random forest prediction, external datasets, DepMap CRISPR gene dependency correlations and pathway enrichment |
+| [Genomic characterization](Genomics/TCGA_omics_data_analysis.ipynb) | Mutations, copy-number variation and chromosome 3 alterations in relation to expression and RNA scores |
 
 ## H&E analyses
 
 | Stage | Entry points |
 | --- | --- |
-| Prepare tiles | [Build tile matrices](make_tile_matrix.ipynb) for LUAD, LUSC and ASC. |
-| Identify tumor tissue | [Train the tumor/normal classifier](tcga_TN_tile_model.ipynb) and map predictions onto tissue sections. |
-| Predict histology | [Classify ADC and SCC tiles](tcga_adscc_tile_model_rmN.ipynb) and examine spatial predictions in ASC. |
-| Generate slide embeddings | Review [slide inference](redo_slide2embed_rmN.ipynb) and the scripts for [TCGA](redo_tile2slide_embed_rmN.py) and [ASC](redo_asc_tile2slide_embed_rmN.py). |
-| Compare modalities | [Analyze slide embeddings](NSCLC_HnE_rmN.ipynb) and compare image predictions with RNA-based groups. |
+| Prepare tiles | [Build tile matrices](Histology/Tiles/make_tile_matrix.ipynb) for LUAD, LUSC and ASC. |
+| Identify tumor tissue | [Train the tumor/normal classifier](Histology/Tiles/tcga_TN_tile_model.ipynb) and map predictions onto tissue sections. |
+| Predict histology | [Classify ADC and SCC tiles](Histology/Tiles/tcga_adscc_tile_model_rmN.ipynb) and examine spatial predictions in ASC. |
+| Generate slide embeddings | Run the scripts for [TCGA](Histology/Slides/redo_tile2slide_embed_rmN.py) and [ASC](Histology/Slides/redo_asc_tile2slide_embed_rmN.py). |
+| Compare modalities | [Analyze slide embeddings](Histology/Slides/NSCLC_HnE_rmN.ipynb) and compare image predictions with RNA-based groups. |
 
 ## Running an analysis
 
