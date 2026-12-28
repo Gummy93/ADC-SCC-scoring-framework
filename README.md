@@ -1,2 +1,37 @@
-# ADC-SCC-scoring-framework
-TCGA-LUAD/LUSC multi-omics analysis
+# ADC–SCC scoring framework for lung cancer
+
+This project examines the molecular continuum between lung adenocarcinoma (ADC) and squamous cell carcinoma (SCC). It relates RNA-based scores from TCGA-LUAD and TCGA-LUSC to tissue morphology, genomic alterations and gene dependency. An independent Taiwanese adenosquamous carcinoma (ASC) cohort provides a setting to study mixed histology.
+
+## Workflow
+
+[![RNA and H&E modeling, genomic comparisons and external validation](docs/figures/workflow.png)](docs/figures/workflow.png)
+
+*Figure 1. Click the workflow to view it at full resolution.*
+
+The RNA analysis compares six classifiers using ten repetitions of 10-fold cross-validation. Averaged out-of-fold probabilities from the random forest provide a continuous score for comparing molecular predictions with the original histology. External analyses use GEO datasets and DepMap cell lines.
+
+The H&E analysis uses Prov-GigaPath embeddings at two scales. Tile classifications estimate the fraction of retained tiles classified as ADC or SCC. Slide models assign a probability to each whole slide.
+
+## RNA and genomic analyses
+
+| Notebook | What to look for |
+| --- | --- |
+| [TCGA lung analysis](TCGA_lung_clustering_redo.ipynb) | Expression preprocessing, classifier comparison, repeated cross-validation, PCA and survival analysis |
+| [TCGA-trained RNA model](TCGA_as_train.ipynb) | Random forest prediction, external datasets, DepMap CRISPR gene dependency correlations and pathway enrichment |
+| [Genomic characterization](TCGA_omics_data_analysis.ipynb) | Mutations, copy-number variation and chromosome 3 alterations in relation to expression and RNA scores |
+
+## H&E analyses
+
+| Stage | Entry points |
+| --- | --- |
+| Prepare tiles | [Build tile matrices](make_tile_matrix.ipynb) for LUAD, LUSC and ASC. |
+| Identify tumor tissue | [Train the tumor/normal classifier](tcga_TN_tile_model.ipynb) and map predictions onto tissue sections. |
+| Predict histology | [Classify ADC and SCC tiles](tcga_adscc_tile_model_rmN.ipynb) and examine spatial predictions in ASC. |
+| Generate slide embeddings | Review [slide inference](redo_slide2embed_rmN.ipynb) and the scripts for [TCGA](redo_tile2slide_embed_rmN.py) and [ASC](redo_asc_tile2slide_embed_rmN.py). |
+| Compare modalities | [Analyze slide embeddings](NSCLC_HnE_rmN.ipynb) and compare image predictions with RNA-based groups. |
+
+## Running an analysis
+
+1. Choose an entry point above and inspect its imports. Set up Python, Jupyter and the packages used in that analysis. Slide inference also requires PyTorch and access to [Prov-GigaPath](https://github.com/prov-gigapath/prov-gigapath) through your own Hugging Face account.
+2. Supply the input datasets, intermediate files and model weights separately. Check the working directory and output paths before running cells. For example, the TCGA lung notebook reads `TCGA-LUAD_tpm_unstranded.csv` and `TCGA-LUSC_tpm_unstranded.csv` locally. The RNA model reads `../TCGA data/Redo_RNA_model/TCGA-LUAD-LUSC_data_pcgs.csv` as a tab-separated file.
+3. For image analyses, prepare the tile features, coordinates and retained-tile lists expected by the selected script. When comparing modalities, verify sample identifiers and the class represented by each probability.
