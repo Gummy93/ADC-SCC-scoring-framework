@@ -1,6 +1,6 @@
 # ADC–SCC scoring framework for lung cancer
 
-This project examines the molecular continuum between lung adenocarcinoma (ADC) and squamous cell carcinoma (SCC). It relates RNA-based scores from TCGA-LUAD and TCGA-LUSC to tissue morphology, genomic alterations and gene dependency. An independent Taiwanese adenosquamous carcinoma (ASC) cohort provides a setting to study mixed histology.
+This project examines the molecular continuum between lung adenocarcinoma (ADC) and squamous cell carcinoma (SCC). It relates RNA-based scores from TCGA-LUAD and TCGA-LUSC to tissue morphology and genomic alterations. An independent Taiwanese adenosquamous carcinoma (ASC) cohort provides a setting to study mixed histology.
 
 ## Workflow
 
@@ -17,7 +17,7 @@ The H&E analysis uses Prov-GigaPath embeddings at two scales. Tile classificatio
 | Notebook | What to look for |
 | --- | --- |
 | [TCGA lung analysis](RNA/TCGA_lung_clustering_redo.ipynb) | Expression preprocessing, classifier comparison, repeated cross-validation, PCA and survival analysis |
-| [TCGA-trained RNA model](RNA/TCGA_as_train.ipynb) | Random forest prediction, external datasets, DepMap CRISPR gene dependency correlations and pathway enrichment |
+| [TCGA-trained RNA model](RNA/TCGA_as_train.ipynb) | Random forest prediction, external datasets, and pathway enrichment |
 | [Genomic characterization](Genomics/TCGA_omics_data_analysis.ipynb) | Mutations, copy-number variation and chromosome 3 alterations in relation to expression and RNA scores |
 
 ## H&E analyses
