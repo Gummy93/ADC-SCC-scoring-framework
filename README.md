@@ -45,6 +45,18 @@ The workbook brings together RNA and H&E predictions for TCGA and reports H&E pr
 | `LUSC_pLUAD` | 42 | LUSC predicted as LUAD by the RNA model |
 | `Predict result ASC` | 30 | ASC slide predictions, tumor and normal tile summaries, LUAD and LUSC tile percentages, and mean AC–SCC scores |
 
+## Computational environment
+
+The revised analyses used three Python environments. The linked files list the main packages and versions used in each analysis.
+
+| Environment | Python | Analysis steps |
+| --- | --- | --- |
+| [`py310`](environments/requirements_py310.txt) | 3.10.18 | RNA-seq preprocessing, classification and external validation, survival and enrichment analyses, mutation and copy-number analyses, and patient-level sensitivity analysis |
+| `gigapath` | 3.9.25 | Whole-slide image tiling, tile embedding extraction and slide embedding inference after tile filtering |
+| [`jupyter_env`](environments/requirements_jupyter_env.txt) | 3.11.18 | Tile matrix assembly, tumor/normal filtering, tile and slide classification with patient-grouped 10-fold cross-validation, probability aggregation, tile maps and RNA–H&E comparisons |
+
+We used the unmodified [Prov-GigaPath implementation](https://github.com/prov-gigapath/prov-gigapath#install) with the pretrained [`prov-gigapath/prov-gigapath` model](https://huggingface.co/prov-gigapath/prov-gigapath). The slide embedding rerun used `gigapath==0.1.0`. See the [official installation instructions](https://github.com/prov-gigapath/prov-gigapath#install) for dependencies.
+
 ## Running an analysis
 
 1. Choose an entry point above and inspect its imports. Set up Python, Jupyter and the packages used in that analysis. Slide inference also requires PyTorch and access to [Prov-GigaPath](https://github.com/prov-gigapath/prov-gigapath) through your own Hugging Face account.
