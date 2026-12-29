@@ -1,6 +1,8 @@
 # ADC–SCC scoring framework for lung cancer
 
-This project examines the molecular continuum between lung adenocarcinoma (ADC) and squamous cell carcinoma (SCC). It relates RNA-based scores from TCGA-LUAD and TCGA-LUSC to tissue morphology and genomic alterations. An independent Taiwanese adenosquamous carcinoma (ASC) cohort provides a setting to study mixed histology.
+Adenocarcinoma-to-squamous transdifferentiation (AST) and lineage plasticity in lung cancer motivate the investigation of intermediate and cross-lineage features in lung adenocarcinoma (ADC) and squamous cell carcinoma (SCC).
+
+This study develops a transcriptome-derived ADC–SCC score that reflects relative transcriptional similarity to ADC and SCC. Using TCGA-LUAD and TCGA-LUSC datasets, we examine the associations between the score, histopathological features and genomic alterations. An independent Taiwanese adenosquamous carcinoma (ASC) cohort provides an additional setting to investigate mixed histology.
 
 ## Workflow
 
